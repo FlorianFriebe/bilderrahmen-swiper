@@ -22,18 +22,16 @@ impl Cut {
     pub const ALL: [Cut; 3] = [Cut::Ganz, Cut::Weiss, Cut::WeissLinie];
     pub fn label(self) -> &'static str {
         match self {
-            Cut::Ganz => "Ganz",
-            Cut::Weiss => "Weiß",
-            Cut::WeissLinie => "Weiß + Linie",
+            Cut::Ganz => "Ganz drucken",
+            Cut::Weiss => "Verdecktes weiß",
+            Cut::WeissLinie => "Weiß + Schnittlinie",
         }
     }
     pub fn hint(self) -> &'static str {
         match self {
-            Cut::Ganz => "Das ganze Bild bis zum Rand, wie es in der Collage liegt.",
-            Cut::Weiss => "Was in der Collage verdeckt ist, bleibt weißes Papier.",
-            Cut::WeissLinie => {
-                "Verdecktes bleibt weiß. An der Linie schneidest du es vor dem Kleben weg."
-            }
+            Cut::Ganz => "Ganze Fotos, nichts ausgespart.",
+            Cut::Weiss => "Verdeckte Teile bleiben weiß.",
+            Cut::WeissLinie => "Weiß, mit Linie zum genauen Schneiden.",
         }
     }
     pub fn white(self) -> bool {

@@ -108,3 +108,79 @@ fn every_file_says_what_it_is() {
         missing.join("\n")
     );
 }
+
+/// Ein Wort im Text, nicht nur als Teil eines längeren Namens.
+fn has_word(text: &str, word: &str) -> bool {
+    let ident = |c: char| c.is_alphanumeric() || c == '_';
+    text.match_indices(word).any(|(i, _)| {
+        let before = text[..i].chars().next_back().is_none_or(|c| !ident(c));
+        let after = text[i + word.len()..]
+            .chars()
+            .next()
+            .is_none_or(|c| !ident(c));
+        before && after
+    })
+}
+
+#[test]
+fn tokens_are_used() {
+    // die Token-Bibliothek bleibt sauber: jeder Wert in ui/style.rs wird irgendwo gebraucht,
+    // alte Werte werden gelöscht statt liegen gelassen
+    let all = sources();
+    let style = &all.iter().find(|(n, _)| n == "ui/style.rs").unwrap().1;
+    let rest: String = all
+        .iter()
+        .filter(|(n, _)| n != "ui/style.rs")
+        .map(|(_, t)| t.as_str())
+        .collect::<Vec<_>>()
+        .join("\n");
+    let mut module = "";
+    let mut in_palette = false;
+    let mut unused = vec![];
+    for l in style.lines() {
+        let t = l.trim();
+        if let Some(m) = t.strip_prefix("pub mod ") {
+            module = m.trim_end_matches(" {").trim();
+            continue;
+        }
+        if l.starts_with('}') {
+            module = "";
+            in_palette = false;
+            continue;
+        }
+        if l.starts_with("palette! {") {
+            in_palette = true;
+            continue;
+        }
+        if in_palette {
+            if let Some((name, _)) = t.split_once(" = ") {
+                let call = format!("{name}()");
+                if !rest.contains(&call) && style.matches(&call).count() == 0 {
+                    unused.push(name.to_string());
+                }
+            }
+            continue;
+        }
+        let Some(def) = t.strip_prefix("pub const ") else {
+            continue;
+        };
+        let name = def.split(':').next().unwrap().trim();
+        let used = if module.is_empty() {
+            has_word(&rest, name) || style.matches(name).count() > 1
+        } else {
+            let full = format!("{module}::{name}");
+            rest.contains(&full) || style.contains(&full)
+        };
+        if !used {
+            unused.push(if module.is_empty() {
+                name.to_string()
+            } else {
+                format!("{module}::{name}")
+            });
+        }
+    }
+    assert!(
+        unused.is_empty(),
+        "ungenutzte Tokens in ui/style.rs, bitte löschen: {unused:?}"
+    );
+}

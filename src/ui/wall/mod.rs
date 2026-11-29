@@ -1,7 +1,7 @@
-//! Fotowand-Ansicht als Ablauf in drei Schritten: 1 Wand (Fläche, Hindernisse), 2 Fotos
-//! (anordnen, Leiste am Foto) und 3 Export (Nummern, Druckdateien). Oben Menü und Schrittleiste,
-//! rechts die Seitenleiste des Schritts, unten die Leiste mit Ergebnis und Zoom, im Schritt
-//! Fotos das Band mit freien Fotos. Wand in `canvas`, Ziehen in `drag`, Befehle in `cmd`.
+//! Collage-Ansicht als Ablauf in vier Schritten: 1 Fläche (Maße, Hindernisse), 2 Fotos
+//! (welche Fotos), 3 Layout (anordnen, Leiste am Foto) und 4 Export (Druckdateien). Oben Menü und
+//! Schrittleiste (anheftbar), rechts die Seitenleiste des Schritts, unten die Leiste mit Ergebnis
+//! und Zoom, bei Fotos und Layout das Band mit freien Fotos. Wand in `canvas`, Ziehen in `drag`.
 
 use std::path::PathBuf;
 
@@ -27,7 +27,10 @@ mod resize;
 mod rulers;
 mod side;
 mod side_export;
+mod side_formats;
+mod side_layout;
 mod side_photos;
+mod side_sizes;
 mod side_wall;
 mod strip;
 mod tools;
@@ -40,36 +43,49 @@ const STRIP_H: f32 = 104.0;
 /// Höhe der Ergebnis-Leiste.
 const CALC_H: f32 = 40.0;
 /// Breite der Seitenleiste.
-const SIDE_W: f32 = 312.0;
-/// eingeklappte Seitenleiste: ein schmaler Streifen
-const SIDE_TABS_W: f32 = 36.0;
+const SIDE_W: f32 = 320.0;
+/// eingeklappte Seitenleiste: schmale Leiste mit den Schritten
+const SIDE_RAIL_W: f32 = 48.0;
 /// Zeile unter der Schrittleiste (Zustand: von Hand angeordnet, Zeichnen, Tauschen)
 const STATUS_H: f32 = 22.0;
 
-/// Die drei Schritte der Fotowand.
+/// Die vier Schritte der Collage.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum Step {
+    /// Fläche und Hindernisse
     #[default]
     Wand,
+    /// welche Fotos in die Collage kommen
     Fotos,
+    /// wie sie angeordnet werden
+    Layout,
     Export,
 }
 
 impl Step {
-    pub const ALL: [Step; 3] = [Step::Wand, Step::Fotos, Step::Export];
+    pub const ALL: [Step; 4] = [Step::Wand, Step::Fotos, Step::Layout, Step::Export];
     pub fn label(self) -> &'static str {
         match self {
-            Step::Wand => "Maße",
+            Step::Wand => "Fläche",
             Step::Fotos => "Fotos",
+            Step::Layout => "Layout",
             Step::Export => "Export",
         }
     }
     pub fn next(self) -> Option<Step> {
         match self {
             Step::Wand => Some(Step::Fotos),
-            Step::Fotos => Some(Step::Export),
+            Step::Fotos => Some(Step::Layout),
+            Step::Layout => Some(Step::Export),
             Step::Export => None,
         }
+    }
+    /// Fotos lassen sich hier anordnen (Leiste am Foto, Band, Ziehen).
+    pub fn arranges(self) -> bool {
+        matches!(self, Step::Fotos | Step::Layout)
+    }
+    pub fn index(self) -> usize {
+        Step::ALL.iter().position(|s| *s == self).unwrap_or(0)
     }
 }
 
@@ -162,6 +178,10 @@ pub struct WallUi {
     pub strip_rect: Option<Rect>,
     /// Seitenleiste eingeklappt
     pub side_hidden: bool,
+    /// obere Leiste (nicht angeheftet): wie weit sie gerade zu sehen ist, 0..1
+    pub bar_shown: f32,
+    /// Fenster „Echte Druckmaße“: Entwurf, solange es offen ist
+    pub sizes_draft: Option<Vec<crate::wall::PrintSize>>,
     /// Zoom (1 = Wand passt ganz hinein) und Verschiebung in Bildschirmpunkten
     pub zoom: f32,
     pub pan: Vec2,
@@ -242,18 +262,26 @@ pub fn show(app: &mut SwiperApp, ui: &mut Ui, ws: Rect) {
         app.open_wall();
     }
     app.sync_wall_profiles();
-    top_bar(app, ui, ws);
-    let top = ws.top() + size::BAR + sp::XS + STATUS_H;
+    // obere Leiste: angeheftet nimmt sie Platz weg, sonst gleitet sie bei Bedarf herein
+    let pinned = app.cfg.wall_bar_pinned;
+    let bar_h = size::BAR + sp::XS + STATUS_H;
+    let top = if pinned {
+        app.wall_ui.bar_shown = 1.0;
+        top_bar(app, ui, ws);
+        ws.top() + bar_h
+    } else {
+        ws.top()
+    };
     let main_right = if app.wall_ui.side_hidden {
-        let side = Rect::from_min_max(pos2(ws.right() - SIDE_TABS_W, top), ws.max);
-        side::folded(app, ui, side);
+        let side = Rect::from_min_max(pos2(ws.right() - SIDE_RAIL_W, top), ws.max);
+        side::rail(app, ui, side);
         side.left() - sp::M
     } else {
         let side = Rect::from_min_max(pos2(ws.right() - SIDE_W, top), ws.max);
         side::show(app, ui, side);
         side.left() - sp::M
     };
-    let with_strip = app.wall_ui.step == Step::Fotos;
+    let with_strip = app.wall_ui.step.arranges();
     let strip = Rect::from_min_max(
         pos2(
             ws.left(),
@@ -280,7 +308,7 @@ pub fn show(app: &mut SwiperApp, ui: &mut Ui, ws: Rect) {
     let mut cui = ui.new_child(egui::UiBuilder::new().max_rect(area));
     cui.set_clip_rect(area.intersect(ui.clip_rect()));
     canvas::show(app, &mut cui, area);
-    if app.wall_ui.step == Step::Fotos {
+    if app.wall_ui.step.arranges() {
         photo_bar::show(app, ui, area);
     }
     bottom::show(app, ui, calc);
@@ -289,8 +317,51 @@ pub fn show(app: &mut SwiperApp, ui: &mut Ui, ws: Rect) {
     } else {
         app.wall_ui.strip_rect = None;
     }
+    if !pinned {
+        floating_bar(app, ui, ws, bar_h);
+    }
     drag::finish(app, ui);
     menus::show(app, ui);
+    side_sizes::show(app, ui);
+}
+
+/// Nicht angeheftete obere Leiste: liegt oben versteckt und gleitet herein, sobald die Maus
+/// an den oberen Rand kommt (oder ein Popup der Leiste offen ist).
+fn floating_bar(app: &mut SwiperApp, ui: &mut Ui, ws: Rect, bar_h: f32) {
+    let shown = app.wall_ui.bar_shown;
+    let hot_h = if shown > 0.5 { bar_h + sp::S } else { sp::M };
+    let near = ui
+        .input(|i| i.pointer.hover_pos())
+        .is_some_and(|p| p.y < ws.top() + hot_h && p.x > ws.left() && p.x < ws.right());
+    let popup = matches!(app.wall_ui.popup, Some((Popup::Menu | Popup::Walls, _)));
+    let t = ui.ctx().animate_bool_with_time(
+        ui.make_persistent_id("wall_bar_float"),
+        near || popup,
+        motion::NORMAL,
+    );
+    app.wall_ui.bar_shown = t;
+    if t <= 0.0 {
+        return;
+    }
+    let dy = -(1.0 - t) * (bar_h + sp::S);
+    let r = ws.translate(vec2(0.0, dy));
+    egui::Area::new(ui.make_persistent_id("wall_bar_area"))
+        .order(egui::Order::Foreground)
+        .fixed_pos(r.min)
+        .show(ui.ctx(), |ui| {
+            // Hintergrund-Band, damit die Leiste nicht auf Lineal und Fotos liegt
+            let screen = ui.ctx().content_rect();
+            let band =
+                Rect::from_min_max(screen.min, pos2(screen.right(), r.top() + bar_h + sp::S));
+            let p = ui.painter().with_clip_rect(screen);
+            p.rect_filled(band, 0.0, bg());
+            p.line_segment(
+                [band.left_bottom(), band.right_bottom()],
+                Stroke::new(1.0, line()),
+            );
+            ui.set_clip_rect(ws);
+            top_bar(app, ui, r);
+        });
 }
 
 /// Obere Leiste: Menü links mit dem Namen der Wand, in der Mitte die Schrittleiste und
@@ -366,7 +437,29 @@ fn top_bar(app: &mut SwiperApp, ui: &mut Ui, ws: Rect) {
             app.wall_ui.confirm_delete = false;
         }
     }
+    pin_button(app, ui, ws, back.center().y);
     status_line(app, ui, pos2(ws.center().x, bar.bottom() + sp::XS));
+}
+
+/// Nadel oben rechts: obere Leiste anheften oder lösen.
+fn pin_button(app: &mut SwiperApp, ui: &mut Ui, ws: Rect, cy: f32) {
+    let pinned = app.cfg.wall_bar_pinned;
+    let r = Rect::from_center_size(
+        pos2(ws.right() - size::BAR / 2.0, cy),
+        vec2(size::BAR, size::BAR),
+    );
+    let tip = if pinned {
+        "Leiste lösen: sie verschwindet nach oben und kommt zurück, wenn du oben mit der Maus hinfährst"
+    } else {
+        "Leiste anheften: bleibt immer sichtbar"
+    };
+    let glyph = if pinned { icons::PIN } else { icons::PIN_OFF };
+    if kit::secondary(ui, r, glyph, "", true)
+        .on_hover_text(tip)
+        .clicked()
+    {
+        app.cfg.wall_bar_pinned = !pinned;
+    }
 }
 
 /// Bereichs-Pille „Haus · Wand · 1 Maße · 2 Fotos · 3 Export“, wie im Bereich Rahmen.
@@ -383,9 +476,10 @@ fn step_bar(app: &mut SwiperApp, ui: &mut Ui, center: Pos2) -> Rect {
         &kit::Pill {
             area: kit::Area::Wand,
             step: Some(cur),
-            tips: [
-                "Maße: Breite, Höhe, Rand und Hindernisse",
-                "Fotos: aussuchen und anordnen",
+            tips: &[
+                "Fläche: Breite, Höhe und Hindernisse",
+                "Fotos: welche Fotos in die Collage kommen",
+                "Layout: Fotos anordnen",
                 "Export: Druckdateien, Aufhängeplan, Einkaufsliste",
             ],
             area_tip: "Alle deine Collagen",
@@ -427,7 +521,7 @@ fn status_line(app: &mut SwiperApp, ui: &mut Ui, top: Pos2) {
             "Bildausschnitt: zieh das Foto im Rahmen".to_string(),
             Some("Fertig"),
         )
-    } else if u.step == Step::Fotos && app.wall().frozen {
+    } else if u.step == Step::Layout && app.wall().frozen {
         ("Von Hand angeordnet".to_string(), Some("Neu anordnen"))
     } else {
         return;

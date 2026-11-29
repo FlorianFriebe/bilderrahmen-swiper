@@ -25,7 +25,7 @@ Die Startseite fragt **„Was möchtest du machen?“** und zeigt zwei große Ka
 - **Sortieren und zuschneiden** (blau): für deinen **digitalen** Bilderrahmen. Fotos aussuchen,
   zuschneiden und auf Stick oder SD-Karte bringen. Schritte: *1 Fotos · 2 Aussuchen · 3 Auf den Rahmen*.
 - **Collage planen** (violett): für **gedruckte** Fotos. Fläche ausmessen, Fotos
-  anordnen, Druckdateien und Aufhängeplan. Schritte: *1 Maße · 2 Fotos · 3 Export*.
+  anordnen, Druckdateien und Aufhängeplan. Schritte: *1 Fläche · 2 Fotos · 3 Layout · 4 Export*.
 
 In jeder Karte steht **„Weitermachen“**, wenn du dort schon etwas angefangen hast: ein Klick, und
 du bist genau da, wo du aufgehört hast. Darunter der große Knopf für etwas Neues. Das **Zahnrad**
@@ -252,38 +252,51 @@ mit Miniatur, Maßen, wie viele Plätze schon ein Foto haben, und dem Schritt, i
 Klick auf eine Kachel macht dort weiter, **Neue Collage** legt eine an. Dort planst du eine Collage voller
 gedruckter Fotos:
 
-Oben in der Mitte führen dich drei **Schritte**: **Maße**, **Fotos** und **Export**. Ein Klick auf
-**Collage** in derselben Leiste zeigt wieder alle Collagen. Ein Klick
-auf einen Schritt springt hin, der große Knopf unten in der Seitenleiste führt zum nächsten. Die
-Seitenleiste zeigt nur, was zum Schritt gehört. Ein Klick auf ihren Rand (oder die **Tab**-Taste)
-klappt sie ein. Jede Änderung wirkt sofort, die Fotos gleiten an ihre neuen Plätze.
+Oben in der Mitte führen dich vier **Schritte**: **Fläche**, **Fotos**, **Layout** und **Export**.
+Ein Klick auf **Collage** in derselben Leiste zeigt wieder alle Collagen. Ein Klick auf einen Schritt
+springt hin, der violette Knopf unten in der Seitenleiste führt zum nächsten. Die Leiste oben lässt
+sich mit der **Nadel** rechts oben lösen: Dann verschwindet sie nach oben und kommt wieder, sobald
+du mit der Maus an den oberen Rand fährst. Noch ein Klick auf die Nadel heftet sie wieder an.
+
+Die **Seitenleiste** rechts zeigt nur, was zum Schritt gehört, in Karten. Seltenes steht unter
+**Mehr Einstellungen**. Der Pfeil oben in der Seitenleiste (oder die **Tab**-Taste) klappt sie zu
+einer schmalen Leiste mit den Schritten ein. Jede Änderung wirkt sofort, die Fotos gleiten an ihre
+neuen Plätze.
 
 Links neben der Collage steht eine schmale **Symbolleiste**: Rückgängig, Wiederholen, Hindernis
-zeichnen, Neu anordnen, ganze Collage zeigen, auf die Auswahl zoomen, Hilfslinien entfernen und
-Einstellungen ein- oder ausklappen. Der Name und die Taste stehen im Tooltip.
+zeichnen, ganze Collage zeigen, auf die Auswahl zoomen und Hilfslinien entfernen. Der Name und die
+Taste stehen im Tooltip.
 
 Oben links öffnet das **Menü**: zur Startseite, alle Collagen, Collagen wechseln, Fotos für die
 Collage und „Fotos festpinnen“.
 
-### 1. Maße
+### 1. Fläche
 
-- **Fläche**: Breite und Höhe in cm und der **Rand** zur Kante.
-- **Hindernisse** (hier oder im Menü „Hindernis einzeichnen“): Fläche aufziehen, die frei
-  bleiben soll, z. B. Lichtschalter oder Sofa. In der Liste änderst du Name, Lage, Maße, wie
-  viel **Rand** frei bleibt, oder ob Fotos **dahinter** verschwinden dürfen (z. B. hinter dem Sofa).
+- **Wandfläche**: Breite × Höhe in cm, der Knopf daneben tauscht beide.
+- **Hindernisse** (hier mit **Hindernis zeichnen** oder in der Symbolleiste): Fläche aufziehen,
+  die frei bleiben soll, z. B. Lichtschalter oder Sofa. Ein Klick auf ein Hindernis in der Liste
+  klappt es auf: Name, Links, Oben, Breite, Höhe und ob ein **Rand** frei bleibt oder Fotos
+  **dahinter** verschwinden dürfen (z. B. hinter dem Sofa). Der Papierkorb entfernt es.
 
 ### 2. Fotos
 
-- **Fotos wählen** (das **+** vorn im Band unten oder im Menü): **Schon sortiert** (deine
+- **Fotos ändern oder dazunehmen** (oder das **+** vorn im Band unten): **Schon sortiert** (deine
   behaltenen Bilder vom Rahmen), **Ordner mit fertigen Fotos** oder **Für diese Collage aussuchen**
-  (siehe unten).
-- **Art**: **Raster** (gleich große Felder), **Reihen** (quer und hochkant gemischt),
-  **Lückenlos** (die ganze Fläche voller Fotos, die sich überlappen, siehe unten) oder
-  **Lücken erlaubt** (dicht gepackt wie eine Collage).
-- **Größe**, **Reihenfolge** (wie gewählt, nach Datum oder gemischt; **Mischen** würfelt neu),
-  **Abstand** oder **Überlappen** mit **Muster** (Dachziegel, Mauerwerk, Schachbrett).
-- Unter **Mehr**: Ausrichtung (wie das Foto, alle quer, alle hochkant), **Hauptbild** groß in der
-  Mitte, **weißer Rand** für alle Fotos und die *Echten Druckmaße*.
+  (siehe unten). Die Karte zeigt, wie viele Fotos hängen.
+
+### 3. Layout
+
+- **Anordnung**: **Raster** (gleich große Felder), **Reihen** (quer und hochkant gemischt),
+  **Locker** (dicht gepackt wie eine Collage) oder **Lückenlos** (die ganze Fläche voller Fotos,
+  die sich überlappen, siehe unten).
+- **Format & Ausrichtung**: das Format der Abzüge. Bei Locker und Lückenlos mischst du mit
+  **Weiteres Format** mehrere, jedes mit seinem Anteil; zusammen sind es immer 100 %.
+  **Ausrichtung**: Automatisch (wie das Foto), Querformat oder Hochformat.
+- **Abstände & Anordnung**: **Bildabstand** (unter 0 überlappen die Fotos, dann mit **Muster**:
+  Dachziegel, Mauerwerk, Schachbrett) und **Rand zur Wand**.
+- **Sortierung**: wie gewählt, nach Datum oder gemischt; der **Würfel** mischt neu.
+- Unter **Mehr Einstellungen**: **weißer Rand** für alle Fotos, **Hauptbild** groß in der Mitte
+  und Festpinnen.
 
 **Ein Foto anklicken** zeigt darüber eine kleine **Leiste**: Größe, **Lage in cm** (Links und
 Oben zum Eintippen, dazu Breite und Höhe), drehen, nach vorn, nach hinten, Bildausschnitt,
@@ -293,8 +306,7 @@ Der **Rechtsklick** zeigt alle Aktionen mit ihren Tasten: an einem Foto, an mehr
 
 - **Von Hand**: Zieh ein Foto, wohin du willst. Es liegt sofort genau da, wo du es loslässt, die
   anderen Fotos bleiben stehen, und leere Plätze darunter verschwinden. Ab dann ist die Collage **von Hand angeordnet**:
-  Nichts ordnet sich mehr von selbst um. Erst **Neu anordnen** (oben unter den Schritten oder in der
-  Symbolleiste links) oder eine Einstellung der Anordnung ordnet alles neu; Strg+Z holt deine Anordnung zurück.
+  Nichts ordnet sich mehr von selbst um. Erst **Neu anordnen** (oben unter den Schritten) oder eine Einstellung der Anordnung ordnet alles neu; Strg+Z holt deine Anordnung zurück.
 - **Tauschen**: Zieh ein Foto auf ein anderes und halte kurz still (oder halte **Alt** gedrückt),
   dann tauschen die beiden. Ohne Halten wird nur verschoben.
 - **Einrasten**: Beim Ziehen rastet das Foto sanft an Kanten, Nachbarn und Hilfslinien ein. Mit
@@ -324,20 +336,22 @@ springt zum nächsten betroffenen Foto. **Unscharf** heißt: zu wenige Pixel fü
 (unter 200 dpi). **Fast ganz verdeckt** heißt: von einem Foto ist kaum noch etwas zu sehen.
 **Im Weg** heißt: Das Foto liegt auf einem Hindernis oder ragt über den Rand.
 
-### 3. Export
+### 4. Export
 
-- **Druckliste**: welche Größe wie oft.
-- **Vor dem Druck ansehen**: die Warnungen von oben. Ein Klick zeigt das Foto, noch ein Klick
-  das nächste.
-- **Verdeckte Teile im Druck**:
-  - **Ganz**: Das ganze Foto wird gedruckt, auch was später unter dem Nachbarn liegt.
-  - **Weiß**: Was verdeckt wird, bleibt weiß. Das spart Tinte und zeigt beim Aufhängen, wohin
-    der Nachbar kommt.
-  - **Weiß + Linie**: wie Weiß, dazu eine feine Schnittkante.
-- **Schnittkante** (gilt für alle Fotos): **Reserve** (so viel Bild bleibt unter dem Nachbarn,
-  damit keine Lücke blitzt), gestrichelt oder durchgehend, **dunkle Linie** und **Linie auch
-  bei „Ganz“**.
+- **Druckliste & Qualität**: welche Größe wie oft, darunter grün *Alles scharf genug* oder gelb
+  die Warnungen. Ein Klick zeigt das Foto, noch ein Klick das nächste.
+- **Überlappungs-Druck**:
+  - **Ganz drucken**: Das ganze Foto wird gedruckt, auch was später unter dem Nachbarn liegt.
+    Auf Wunsch mit **Hilfslinie trotzdem drucken**.
+  - **Verdecktes weiß**: Was verdeckt wird, bleibt weiß. Das spart Tinte und zeigt beim
+    Aufhängen, wohin der Nachbar kommt. **Reserve**: so viel Bild bleibt unter dem Nachbarn,
+    damit keine Lücke blitzt.
+  - **Weiß + Schnittlinie**: wie Weiß, dazu eine feine Linie, gestrichelt oder durchgehend,
+    auf Wunsch dunkel.
 - **Nummer auf dem Abzug**: winzig oben links, dieselbe wie im Aufhängeplan.
+- **Ausgabe & Labor**: der Ordner (mit Knopf zum Öffnen) und die **Druckmaße**. **Anpassen …**
+  öffnet die *Echten Druckmaße*: eine Vorlage (Standard-Fotolabor oder exakte Nennmaße) oder
+  eigene Werte für kurze und lange Seite jedes Formats. Sie gelten für alle Collagen.
 
 **Druckdateien speichern** legt neben deinem Zielordner einen Ordner *Collage – <Name>* an:
 - `Druck/` mit einer Datei je Abzug in 300 dpi, mit Nummer und Größe im Namen
@@ -363,17 +377,17 @@ Originale bleiben, wie sie sind.
 ### Lückenlose Collage
 
 Wie die Collagen aus vielen sich überlappenden Abzügen: Die Fläche innerhalb des Rands wird ganz mit
-Fotos gefüllt, ohne Lücken. Unter Anordnung stellst du ein:
+Fotos gefüllt, ohne Lücken. Im Schritt Layout stellst du ein:
 
-- **Größen**: wie oft jede Druckgröße vorkommt, z. B. 70 % 10x15, 25 % 13x18 und 5 % 20x30.
-- **Überlappen** mindestens und höchstens (cm). Mehr Spielraum füllt die Fläche leichter,
+- **Formate**: wie oft jede Druckgröße vorkommt, z. B. 70 % 10x15, 25 % 13x18 und 5 % 20x30.
+- **Überlappung** mindestens und höchstens (cm). Mehr Spielraum füllt die Fläche leichter,
   verdeckt aber mehr.
-- **Wirkung**: von *ordentlich* (fast in Reihen) bis *wild* (kreuz und quer).
-- **Sichtbar**: Von jedem Foto bleibt mindestens so viel zu sehen (z. B. 60 %).
-- **Außenkanten**: *Bündig* schneidet Fotos am Rand gerade ab (zum Zuschneiden nach dem
-  Aufkleben), *Ganze Fotos* lässt sie ganz.
-- **Obenauf**: zufällig, große unten oder neue oben.
-- **Würfeln**: eine neue zufällige Collage mit denselben Einstellungen.
+- **Streuung**: von *geordnet* (fast in Reihen) über *locker* bis *organisch* (kreuz und quer).
+- **Obenauf**: Zufall, kleine Fotos oben oder neue Fotos oben.
+- Unter **Mehr Einstellungen**: **Sichtbar** (von jedem Foto bleibt mindestens so viel zu sehen,
+  z. B. 60 %) und **Außenkanten** (*Bündig* schneidet Fotos am Rand gerade ab, *Ganze Fotos*
+  lässt sie ganz).
+- **Würfel**: eine neue zufällige Collage mit denselben Einstellungen.
 
 Die Collage nimmt so viele Fotos, wie sie zum Füllen braucht; fehlen welche, bleiben leere Plätze.
 

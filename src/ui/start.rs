@@ -208,7 +208,7 @@ fn door(
     p.galley(pos2(inner.left(), y), galley, text_soft());
     y += gh + sp::L;
 
-    // die drei Schritte als kleine Chips, gleich wie oben in der Pille
+    // die Schritte als kleine Chips, gleich wie oben in der Pille
     let f = font(ts::SMALL, W::Semibold);
     let mut x = inner.left();
     for (i, s) in area.steps().iter().enumerate() {

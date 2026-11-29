@@ -231,7 +231,7 @@ pub(super) fn show(app: &mut SwiperApp, ui: &mut Ui, area: Rect) {
         } else if show_warn && cov >= warn_at && pc.photo.is_some() {
             ring = Some(warn());
         }
-        if picked || swap == Some(i) || (hot && step == Step::Fotos) {
+        if picked || swap == Some(i) || (hot && step.arranges()) {
             ring = Some(accent());
         }
         if app.wall_ui.swap_from == Some(i) {
@@ -259,7 +259,7 @@ pub(super) fn show(app: &mut SwiperApp, ui: &mut Ui, area: Rect) {
     if let Some(i) = app
         .wall_ui
         .sel
-        .filter(|i| *i < n && app.wall_ui.multi.len() < 2 && step == Step::Fotos)
+        .filter(|i| *i < n && app.wall_ui.multi.len() < 2 && step.arranges())
     {
         if app.wall_ui.drag.is_none() && app.wall_ui.focus.is_none() {
             let a = glide(
@@ -360,7 +360,7 @@ pub(super) fn show(app: &mut SwiperApp, ui: &mut Ui, area: Rect) {
             _ => app.wall_select(None),
         }
     }
-    if resp.double_clicked() && step == Step::Fotos {
+    if resp.double_clicked() && step.arranges() {
         if let Some(Hit::Piece(i)) = hit {
             if app.wall().pieces[i].photo.is_some() {
                 // Bildausschnitt direkt an der Wand verschieben
@@ -516,7 +516,7 @@ fn start_drag(app: &mut SwiperApp, x: f32, y: f32, shift: bool) -> Option<Drag> 
                 grab: (x - a.x, y - a.y),
             })
         }
-        _ if app.wall_ui.step == Step::Fotos => {
+        _ if app.wall_ui.step.arranges() => {
             app.wall_ui.focus = None;
             Some(Drag::Band((x, y), shift))
         }

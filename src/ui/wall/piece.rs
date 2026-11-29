@@ -107,7 +107,7 @@ pub(super) fn piece_tip(app: &SwiperApp, i: usize) -> String {
     if let Some(h) = warn.first() {
         tip.push('\n');
         tip.push_str(h);
-    } else if pc.photo.is_some() && app.wall_ui.step == Step::Fotos {
+    } else if pc.photo.is_some() && app.wall_ui.step.arranges() {
         tip.push_str("\nZiehen: verschieben · Alt: tauschen · Rechtsklick: mehr");
     }
     tip

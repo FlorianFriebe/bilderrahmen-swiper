@@ -4,8 +4,8 @@
 
 use super::canvas::view_of;
 use super::cmd::{run, Cmd};
+use super::side::border_slider;
 use super::side::seg;
-use super::side_photos::border_slider;
 use super::*;
 use crate::ui::popups::{caption, divider_line, field_row, form_popup, menu_row};
 use crate::wall::Align;

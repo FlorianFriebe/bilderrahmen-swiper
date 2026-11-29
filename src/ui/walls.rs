@@ -21,8 +21,9 @@ pub fn show(app: &mut SwiperApp, ui: &mut Ui, ws: Rect) {
         &Pill {
             area: Area::Wand,
             step: None,
-            tips: [
+            tips: &[
                 "Collage öffnen: Breite, Höhe, Hindernisse",
+                "Collage öffnen: Fotos wählen",
                 "Collage öffnen: Fotos anordnen",
                 "Collage öffnen: Druckdateien und Aufhängeplan",
             ],
@@ -115,8 +116,8 @@ pub fn show(app: &mut SwiperApp, ui: &mut Ui, ws: Rect) {
 /// Kurzer Stand einer Wand: Text für den Chip und ob sie fertig zum Export ist.
 pub fn stage_label(w: &Wall) -> (&'static str, bool) {
     match SwiperApp::wall_stage(w) {
-        WallStage::Masse => ("Schritt 1: Maße", false),
-        WallStage::Fotos => ("Schritt 2: Fotos", false),
+        WallStage::Masse => ("Schritt 1: Fläche", false),
+        WallStage::Fotos => ("Schritt 3: Layout", false),
         WallStage::Voll => ("Bereit zum Export", true),
     }
 }

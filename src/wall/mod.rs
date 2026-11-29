@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 mod align;
 mod collage;
 mod fill;
+mod formats;
 mod hand;
 mod issues;
 mod layout;
@@ -18,6 +19,7 @@ mod tests;
 
 pub use align::{align, distribute, dpi, guides, Align, Line, Measure, DPI_WARN};
 pub use fill::{Fill, Stack};
+pub use formats::{exact_sizes, share_add, share_remove, share_set, SizePreset, REV};
 pub use hand::{clear_empty_under, nearest_empty, next_spot, round_mm, Guides};
 pub use issues::{issue_counts, issues};
 #[cfg(test)]
@@ -240,8 +242,12 @@ pub struct Wall {
     pub hero: Option<PathBuf>,
     /// Druckgröße des Hauptbilds
     pub hero_size: String,
-    /// weitere Druckgrößen, die die Collage untermischt
+    /// früher: weitere Größen für „Locker“ (seit 3.21 in `fill.shares`), nur noch zum Einlesen
+    #[serde(skip_serializing)]
     pub mix: Vec<String>,
+    /// Stand der gespeicherten Daten (0 = vor 3.21), siehe [`Wall::upgrade`]
+    #[serde(default)]
+    pub rev: u8,
     /// weißer Rand um jedes Foto im Abzug (cm), einzelne Fotos können abweichen
     pub border: f32,
     /// Einstellungen für „Lückenlos“
@@ -308,6 +314,7 @@ impl Default for Wall {
             hero: None,
             hero_size: "20x30".into(),
             mix: vec![],
+            rev: REV,
             border: 0.0,
             fill: Fill::default(),
             frozen: false,
@@ -456,18 +463,6 @@ pub fn snap(wall: &Wall, sizes: &[PrintSize], idx: usize, x: f32, y: f32, tol: f
             .unwrap_or(v)
     };
     (pick(x, &xs), pick(y, &ys))
-}
-
-/// „3 cm Abstand“ oder „2 cm Überlappung“
-pub fn gap_label(gap: f32) -> String {
-    let v = fmt_cm(gap.abs());
-    if gap < -0.04 {
-        format!("{v} cm Überlappung")
-    } else if gap > 0.04 {
-        format!("{v} cm Abstand")
-    } else {
-        "Kante an Kante".into()
-    }
 }
 
 /// Zentimeter mit Komma und höchstens einer Nachkommastelle („10,2“, „3“).

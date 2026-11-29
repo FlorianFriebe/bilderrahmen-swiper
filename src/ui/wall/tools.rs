@@ -1,5 +1,6 @@
-//! Schmale Symbolleiste links neben der Collage: Rückgängig, Hindernis, Neu anordnen, Ansicht,
-//! Hilfslinien und Einstellungen ein/aus – immer an derselben Stelle, Name und Taste im Tooltip.
+//! Schmale Symbolleiste links neben der Collage: Rückgängig, Hindernis zeichnen, Ansicht und
+//! Hilfslinien – immer an derselben Stelle, Name und Taste im Tooltip. Neu anordnen steht in der
+//! Zeile unter der Schrittleiste, Einklappen am Kopf der Seitenleiste.
 
 use super::cmd::{run, Cmd};
 use super::*;
@@ -15,19 +16,16 @@ enum Act {
     Undo,
     Redo,
     Draw,
-    Rearrange,
     Fit,
     ToSelection,
     ClearGuides,
-    Side,
 }
 
 pub(super) fn show(app: &mut SwiperApp, ui: &mut Ui, r: Rect) {
     let p = ui.painter().clone();
     let guides = !app.wall().guides.x.is_empty() || !app.wall().guides.y.is_empty();
     let has_sel = !app.wall_selected().is_empty();
-    let hidden = app.wall_ui.side_hidden;
-    let groups: [&[Btn]; 4] = [
+    let groups: [&[Btn]; 3] = [
         &[
             (
                 icons::UNDO,
@@ -46,24 +44,14 @@ pub(super) fn show(app: &mut SwiperApp, ui: &mut Ui, r: Rect) {
                 Act::Redo,
             ),
         ],
-        &[
-            (
-                icons::PENCIL,
-                "Hindernis zeichnen",
-                "Fläche, die frei bleiben soll",
-                app.wall_ui.draw,
-                true,
-                Act::Draw,
-            ),
-            (
-                icons::REARRANGE,
-                "Neu anordnen",
-                "Deine Anordnung von Hand aufgeben",
-                false,
-                app.wall().frozen,
-                Act::Rearrange,
-            ),
-        ],
+        &[(
+            icons::PENCIL,
+            "Hindernis zeichnen",
+            "Fläche, die frei bleiben soll",
+            app.wall_ui.draw,
+            true,
+            Act::Draw,
+        )],
         &[
             (
                 icons::CORNERS,
@@ -90,22 +78,6 @@ pub(super) fn show(app: &mut SwiperApp, ui: &mut Ui, r: Rect) {
                 Act::ClearGuides,
             ),
         ],
-        &[(
-            if hidden {
-                icons::CARET_LEFT
-            } else {
-                icons::CARET_RIGHT
-            },
-            if hidden {
-                "Einstellungen zeigen"
-            } else {
-                "Einstellungen einklappen"
-            },
-            "Tab",
-            false,
-            true,
-            Act::Side,
-        )],
     ];
     let n: usize = groups.iter().map(|g| g.len()).sum();
     let h = n as f32 * B + (groups.len() - 1) as f32 * (sp::S * 2.0 + 1.0) + sp::XS * 2.0;
@@ -147,11 +119,9 @@ pub(super) fn show(app: &mut SwiperApp, ui: &mut Ui, r: Rect) {
         Some(Act::Undo) => app.wall_undo(),
         Some(Act::Redo) => app.wall_redo(),
         Some(Act::Draw) => run(app, Cmd::Draw),
-        Some(Act::Rearrange) => run(app, Cmd::Rearrange),
         Some(Act::Fit) => zoom::fit(app),
         Some(Act::ToSelection) => zoom::to_selection(app),
         Some(Act::ClearGuides) => app.wall_clear_guides(),
-        Some(Act::Side) => app.wall_ui.side_hidden = !hidden,
         None => {}
     }
 }

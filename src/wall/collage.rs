@@ -109,7 +109,7 @@ pub(super) fn collage(wall: &Wall, g: &Geo, photos: Vec<Item>) -> Vec<Piece> {
     for (i, it) in photos.iter().enumerate() {
         let mut it = it.clone();
         if it.size.is_none() {
-            it.size = pick(&mix, i, wall.seed);
+            it.size = pick(&mix, i, wall.seed, &wall.size);
         }
         let mut spot = place(&occ, it.hoch, it.size.as_deref());
         if spot.is_none() && it.size.is_some() {
@@ -129,15 +129,20 @@ pub(super) fn collage(wall: &Wall, g: &Geo, photos: Vec<Item>) -> Vec<Piece> {
         } else {
             dh
         };
-        let size = pick(&mix, i + photos.len(), wall.seed);
+        let size = pick(&mix, i + photos.len(), wall.seed, &wall.size);
         let found = match g.facing {
             Some(h) => place(&occ, h, size.as_deref()).map(|a| (h, a)),
             None => [first, !first]
                 .into_iter()
                 .find_map(|h| place(&occ, h, size.as_deref()).map(|a| (h, a))),
         };
+        // passt das gemischte Format nicht mehr: in der Größe der Wand, Ausrichtung wie eingestellt
+        let tries = match g.facing {
+            Some(h) => vec![h],
+            None => vec![dh, !dh],
+        };
         let found = found.map(|(h, a)| (h, a, size.clone())).or_else(|| {
-            [dh, !dh]
+            tries
                 .into_iter()
                 .find_map(|h| place(&occ, h, None).map(|a| (h, a, None)))
         });
@@ -154,26 +159,30 @@ pub(super) fn collage(wall: &Wall, g: &Geo, photos: Vec<Item>) -> Vec<Piece> {
     out
 }
 
-/// Weitere erlaubte Größen für den Größen-Mix (ohne die Größe der Wand).
-fn mix_sizes(wall: &Wall) -> Vec<String> {
-    let mut v: Vec<String> = wall
-        .mix
-        .iter()
-        .filter(|s| **s != wall.size)
-        .cloned()
-        .collect();
-    v.dedup();
-    v
+/// Formate mit Anteil für die Mischung; leer, wenn es nur die Größe der Wand gibt.
+fn mix_sizes(wall: &Wall) -> Vec<(String, f32)> {
+    let v = wall.formats();
+    if v.len() < 2 {
+        vec![]
+    } else {
+        v
+    }
 }
 
-/// Größe für das `i`-te Foto: etwa jedes dritte bekommt eine der weiteren Größen.
-fn pick(mix: &[String], i: usize, seed: u32) -> Option<String> {
+/// Größe für das `i`-te Foto nach den Anteilen (`None` = die Größe der Wand).
+fn pick(mix: &[(String, f32)], i: usize, seed: u32, main: &str) -> Option<String> {
     if mix.is_empty() {
         return None;
     }
-    let h = hash(i, seed.wrapping_add(17));
-    h.is_multiple_of(3)
-        .then(|| mix[(h / 3) as usize % mix.len()].clone())
+    let total: f32 = mix.iter().map(|(_, w)| w).sum();
+    let mut at = (hash(i, seed.wrapping_add(17)) % 10_000) as f32 / 10_000.0 * total;
+    for (s, w) in mix {
+        if at < *w {
+            return (s != main).then(|| s.clone());
+        }
+        at -= w;
+    }
+    None
 }
 
 /// Den ganzen Block in die Mitte schieben, wenn dabei nichts auf ein Hindernis rutscht.

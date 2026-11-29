@@ -68,16 +68,16 @@ steht ein Ordner, der direkt auf Stick oder SD-Karte kopiert werden kann.
 
 **Fotowand planen**
 - Eigener Bereich ab der Startseite (zwei Karten: Sortieren und zuschneiden, Collage planen), Übersicht aller Collagen als Kacheln; Maße in cm, Druckgrößen 9x13 bis 20x30 (auch quadratisch) mit echten, anpassbaren Maßen
-- Drei Schritte Maße, Fotos und Export in derselben Leiste wie der Bereich Rahmen (Fotos, Aussuchen, Auf den Rahmen); die Seitenleiste zeigt nur, was zum Schritt gehört, jede Änderung wirkt sofort und die Fotos gleiten an ihre Plätze
+- Vier Schritte Fläche, Fotos, Layout und Export in derselben Leiste wie der Bereich Rahmen (Fotos, Aussuchen, Auf den Rahmen); die Leiste lässt sich lösen und kommt beim Drüberfahren wieder; die Seitenleiste (Karten, „Mehr Einstellungen“, violetter Knopf zum nächsten Schritt) zeigt nur, was zum Schritt gehört, klappt zu einer schmalen Leiste ein, jede Änderung wirkt sofort und die Fotos gleiten an ihre Plätze
 - Leiste am gewählten Foto (Größe, drehen, Ebene, Ausschnitt, tauschen, abnehmen, ⋯), bei mehreren Fotos Ausrichten und Verteilen
 - Ergebnis unten links mit Warnungen (unscharf, fast ganz verdeckt, im Weg); ein Klick springt zum Foto
 - Export: Druckdateien in 300 dpi mit Nummer und Größe im Namen, verdeckte Teile ganz, weiß oder weiß mit Schnittkante (Reserve, Linie gestrichelt oder durchgehend), Aufhängeplan als Bild und Einkaufsliste
-- Anordnung als Raster, Reihen, Collage oder Lückenlos (ganze Fläche voller überlappender Fotos mit Größen-Anteilen, Überlappung von–bis, ordentlich bis wild, Mindest-Sichtbarkeit, bündig abgeschnittenen Kanten), fester Rand zur Kante, gleichmäßige Abstände; quer und hochkant gemischt oder alle gleich
+- Anordnung als Raster, Reihen, Locker oder Lückenlos; Formate mit Anteilen mischen (zusammen 100 %) (ganze Fläche voller überlappender Fotos mit Größen-Anteilen, Überlappung von–bis, ordentlich bis wild, Mindest-Sichtbarkeit, bündig abgeschnittenen Kanten), fester Rand zur Kante, gleichmäßige Abstände; quer und hochkant gemischt oder alle gleich
 - Überlappen als Dachziegel, Mauerwerk oder Schachbrett, verdeckter Anteil pro Foto
 - Reihenfolge wie gewählt, nach Datum oder gemischt (Fotos vom selben Tag nicht nebeneinander)
 - Hindernisse (Lichtschalter, Möbel) mit eigenem Rand oder „Fotos dürfen dahinter“
 - Fotos frei verschieben: von Hand angeordnet bleibt alles, wo es ist, bis „Neu anordnen“; Ebenen mit Strg+↑/↓, Größe an der Ecke ziehen (springt auf die nächste Druckgröße), Pins nur auf Wunsch (im Menü einschalten), Abnehmen ohne Lücke, Rückgängig und Wiederholen (Strg+Z, Strg+Y); Zoom mit Strg + Mausrad, zwei Fingern oder Strg + / −
-- Symbolleiste links (Rückgängig, Wiederholen, Hindernis, Neu anordnen, Ansicht, Hilfslinien, Seitenleiste), Menü oben links (Startseite, Collagen, Fotos, Festpinnen), „+“ im Band, Seitenleiste mit Tab einklappbar
+- Symbolleiste links (Rückgängig, Wiederholen, Hindernis, Ansicht, Hilfslinien), Menü oben links (Startseite, Collagen, Fotos, Festpinnen), „+“ im Band, Seitenleiste mit Tab einklappbar
 - Genau arbeiten: Pfeile 1 cm / Umschalt 5 cm / Alt 1 mm, Lage in cm zum Eintippen, eigene Hilfslinien aus dem Lineal, Strg ohne Einrasten, Z zoomt auf die Auswahl, Rechtsklick-Menü mit allen Aktionen und Tasten
 - Schneller: auf ein Foto ziehen und halten tauscht, mehrere Fotos aus dem Band auf einmal ziehen (Strg-Klick), Doppelklick auf eine freie Stelle legt das nächste Foto hin, Strg+C / Strg+V für Größe und Rand
 - Feinjustieren: mehrere Fotos wählen (Umschalt-Klick, Rechteck, Strg+A), ausrichten und gleichmäßig verteilen, Hilfslinien mit Abständen in cm beim Ziehen

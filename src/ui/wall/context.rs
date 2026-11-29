@@ -257,7 +257,7 @@ fn multi(app: &SwiperApp, ui: &Ui, anchor: Rect, n: usize, act: &mut Option<Act>
 }
 
 fn free(app: &SwiperApp, ui: &Ui, anchor: Rect, x: f32, y: f32, act: &mut Option<Act>) -> bool {
-    if app.wall_ui.step != Step::Fotos {
+    if !app.wall_ui.step.arranges() {
         return false;
     }
     let w = app.wall();
