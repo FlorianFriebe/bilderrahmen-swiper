@@ -201,7 +201,7 @@ fn header(app: &mut SwiperApp, ui: &mut Ui, ws: Rect, n: usize) -> bool {
     let pill = kit::Pill {
         area: kit::Area::Rahmen,
         step: Some(2),
-        tips: [
+        tips: &[
             "Ordner wählen: welche Fotos kommen dran?",
             "Weiter aussuchen",
             "Behaltene Bilder ansehen und auf Stick oder SD-Karte bringen",

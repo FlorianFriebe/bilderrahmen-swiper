@@ -6,9 +6,9 @@ use super::*;
 /// Wie weit eine Wand ist (für Kachel und „Weitermachen“).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum WallStage {
-    /// noch keine Fotos: Schritt 1 Maße
+    /// noch keine Fotos: Schritt 1 Fläche
     Masse,
-    /// Fotos da, noch nicht alle Plätze voll: Schritt 2
+    /// Fotos da, noch nicht alle Plätze voll: Schritt 3 Layout
     Fotos,
     /// alle Plätze voll: bereit für den Export
     Voll,

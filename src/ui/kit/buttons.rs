@@ -383,13 +383,9 @@ pub fn cta(ui: &Ui, r: Rect, glyph: &str, label: &str, enabled: bool) -> Respons
     cta_in(ui, r, glyph, label, enabled, false)
 }
 
-/// Hauptknopf in der Farbe des Bereichs: blau (Rahmen) oder violett (`wall`, Fotowand).
+/// Hauptknopf in der Farbe des Bereichs: blau (Sortieren) oder violett (`wall`, Collage).
+/// In der Collage ist er das einzige farbige Element der Seitenleiste.
 pub fn cta_in(ui: &Ui, r: Rect, glyph: &str, label: &str, enabled: bool, wall: bool) -> Response {
-    let (base, dark) = if wall {
-        (VIOLET, VIOLET_DARK)
-    } else {
-        (BLUE, BLUE_DARK)
-    };
     let resp = clickable(ui, r, ("cta", label), enabled);
     let t = anim(ui, resp.id, resp.hovered() && enabled);
     let press = if resp.is_pointer_button_down_on() {
@@ -400,14 +396,17 @@ pub fn cta_in(ui: &Ui, r: Rect, glyph: &str, label: &str, enabled: bool, wall: b
     let r = Rect::from_center_size(r.center(), r.size() * press);
     let p = ui.painter();
     let rad = radius::XL - 2;
-    if enabled {
-        glow(p, r, rad, dark.gamma_multiply(0.7 + 0.3 * t));
+    if enabled && wall {
+        // ruhig: eine Fläche ohne Schein, Hover etwas heller
+        p.rect_filled(r, radius::M, mix(CTA_WALL, CTA_WALL_HOVER, t));
+    } else if enabled {
+        glow(p, r, rad, BLUE_DARK.gamma_multiply(0.7 + 0.3 * t));
         gradient(
             ui,
             r,
             rad,
-            mix(hex_lighten(base, 0.1), hex_lighten(base, 0.2), t),
-            dark,
+            mix(hex_lighten(BLUE, 0.1), hex_lighten(BLUE, 0.2), t),
+            BLUE_DARK,
         );
         p.line_segment(
             [
@@ -416,16 +415,24 @@ pub fn cta_in(ui: &Ui, r: Rect, glyph: &str, label: &str, enabled: bool, wall: b
             ],
             Stroke::new(1.0, Color32::from_white_alpha(70)),
         );
+    } else if wall {
+        p.rect(
+            r,
+            radius::M,
+            ctl(),
+            Stroke::new(1.0, line()),
+            StrokeKind::Inside,
+        );
     } else {
         glass(p, r, rad);
     }
     let fg = if enabled { Color32::WHITE } else { muted() };
-    let lab = font(17.0, W::Semibold);
+    let lab = font(if wall { ts::LABEL } else { 17.0 }, W::Semibold);
     let lw = text_size(ui, label, lab.clone()).x;
-    let gw = if glyph.is_empty() { 0.0 } else { 20.0 + sp::M };
+    let gw = if glyph.is_empty() { 0.0 } else { 18.0 + sp::S };
     let x = r.center().x - (lw + gw) / 2.0;
     if !glyph.is_empty() {
-        icon_filled(p, pos2(x + 10.0, r.center().y), glyph, 20.0, fg);
+        icon_filled(p, pos2(x + 9.0, r.center().y), glyph, 18.0, fg);
     }
     p.text(
         pos2(x + gw, r.center().y),

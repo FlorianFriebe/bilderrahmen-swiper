@@ -59,7 +59,7 @@ pub fn keys(app: &mut SwiperApp, ctx: &egui::Context) {
             return;
         }
         Step::Export => return,
-        Step::Fotos => {}
+        Step::Fotos | Step::Layout => {}
     }
     if copy {
         app.wall_copy_style();

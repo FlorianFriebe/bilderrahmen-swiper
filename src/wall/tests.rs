@@ -300,9 +300,6 @@ fn snapping_keeps_the_gap() {
 
 #[test]
 fn labels_read_naturally() {
-    assert_eq!(gap_label(3.0), "3 cm Abstand");
-    assert_eq!(gap_label(-2.5), "2,5 cm Überlappung");
-    assert_eq!(gap_label(0.0), "Kante an Kante");
     assert_eq!(fmt_cm(10.2), "10,2");
 }
 
@@ -360,7 +357,11 @@ fn collage_mixes_sizes_and_stays_inside() {
     let s = default_sizes();
     let mut w = wall(200.0, 120.0, 2.0);
     w.arrange = Arrange::Collage;
-    w.mix = vec!["13x18".into(), "15x20".into()];
+    w.fill.shares = vec![
+        ("10x15".into(), 60.0),
+        ("13x18".into(), 20.0),
+        ("15x20".into(), 20.0),
+    ];
     w.photos = (0..20).map(|i| photo(&format!("f{i}.jpg"), 1.5)).collect();
     let p = arrange(&w, &s);
     let with: Vec<&Piece> = p.iter().filter(|p| p.photo.is_some()).collect();
@@ -559,4 +560,42 @@ fn photos_snap_to_own_guides() {
     w.guides.x = vec![100.0];
     let (x, _) = snap(&w, &sizes, 0, 99.0, 50.0, 2.0);
     assert_eq!(x, 100.0, "linke Kante rastet an der Linie ein");
+}
+
+#[test]
+fn old_locker_walls_keep_their_sizes() {
+    // vor 3.21: Größe der Wand plus Mix-Liste, Lückenlos-Anteile unberührt
+    let mut w = wall(200.0, 120.0, 2.0);
+    w.rev = 0;
+    w.arrange = Arrange::Collage;
+    w.mix = vec!["13x18".into()];
+    w.upgrade();
+    assert_eq!(w.rev, REV);
+    assert!(w.mix.is_empty());
+    let f = w.formats();
+    assert_eq!(f[0].0, "10x15");
+    assert_eq!(f[1].0, "13x18");
+    assert!((f[0].1 - 67.0).abs() < 0.01);
+
+    // ohne Mix bleibt eine alte Locker-Wand bei einem Format
+    let mut w = wall(200.0, 120.0, 2.0);
+    w.rev = 0;
+    w.arrange = Arrange::Collage;
+    w.upgrade();
+    assert_eq!(w.formats(), vec![("10x15".to_string(), 100.0)]);
+
+    // Raster hat immer genau ein Format
+    let mut w = wall(200.0, 120.0, 2.0);
+    w.set_formats(vec![("13x18".into(), 50.0), ("20x30".into(), 50.0)]);
+    assert_eq!(w.formats(), vec![("13x18".to_string(), 100.0)]);
+}
+
+#[test]
+fn formats_add_up_to_100() {
+    let mut w = wall(200.0, 120.0, 2.0);
+    w.arrange = Arrange::Lueckenlos;
+    w.fill.shares = vec![("10x15".into(), 7.0), ("13x18".into(), 3.0)];
+    let f = w.formats();
+    assert!((f.iter().map(|(_, v)| v).sum::<f32>() - 100.0).abs() < 0.01);
+    assert!((f[0].1 - 70.0).abs() < 0.01);
 }

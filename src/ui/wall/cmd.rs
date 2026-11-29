@@ -12,7 +12,6 @@ pub enum Cmd {
     /// von Hand angeordnet aufgeben
     Rearrange,
     UnpinAll,
-    ResetSizes,
     Pin(usize, bool),
     /// Größe und/oder Ausrichtung eines Fotos
     Reshape(usize, Option<String>, Option<bool>),
@@ -67,11 +66,6 @@ pub(super) fn run(app: &mut SwiperApp, c: Cmd) {
             app.toast_with_undo("Neu angeordnet".into());
         }
         Cmd::UnpinAll => app.wall_unpin_all(),
-        Cmd::ResetSizes => {
-            app.wall_checkpoint();
-            app.cfg.print_sizes = wl::default_sizes();
-            app.wall_relayout();
-        }
         Cmd::Pin(i, on) => app.wall_pin(i, on),
         Cmd::Reshape(i, s, h) => app.wall_reshape(i, s, h),
         Cmd::Layer(i, step, all) => app.wall_layer(i, step, all),
@@ -113,7 +107,7 @@ pub(super) fn run(app: &mut SwiperApp, c: Cmd) {
         }
         Cmd::Show(i) => {
             if app.wall_ui.step == Step::Wand {
-                app.wall_ui.go(Step::Fotos);
+                app.wall_ui.go(Step::Layout);
             }
             app.wall_select(Some(i));
         }

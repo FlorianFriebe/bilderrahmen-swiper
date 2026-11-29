@@ -56,5 +56,6 @@ pub const REDO: &str = "\u{E08C}";
 pub const CORNERS: &str = "\u{E1D0}";
 pub const MAGNIFIER: &str = "\u{E30C}";
 pub const RULER: &str = "\u{E6B8}";
-pub const REARRANGE: &str = "\u{E038}";
 pub const CROSSHAIR: &str = "\u{E1D8}";
+pub const DICE: &str = "\u{E1EE}";
+pub const PIN_OFF: &str = "\u{E3E4}";

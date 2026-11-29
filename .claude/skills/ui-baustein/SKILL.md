@@ -24,6 +24,11 @@ description: Knöpfe, Leisten, Popups und Hinweise im Bilderrahmen-Swiper im Sti
   `muted()`, `accent()`, `keep()`, `skip()`, `glass()`, `panel()` (hell/dunkel automatisch).
 - Keine festen Farben oder Pixelwerte erfinden, wenn es ein Token gibt. Feste Farbwerte außerhalb
   von `style.rs` lässt der Test `design_check` scheitern; neue Farbe = neues Token in `style.rs`.
+- Ungenutzte Tokens lässt `design_check` auch scheitern: wer ein Token nicht mehr braucht, löscht es.
+- Seitenleiste der Collage (Studio-Look): `surface()`, `card_bg()`, `card_inner()`, `line()`,
+  `line_active()`, `ctl()`, `ctl_hover()`, `ctl_active()`, `ctl_on()`. Aktiv ist dort neutral
+  (`kit::active_fill`), Violett (`CTA_WALL`) nur für den Knopf unten, Gelb (`warn()`) für
+  Überlappung, Grün (`keep()`) für „in Ordnung“.
 
 ## Bausteine (`src/ui/kit/`, `src/ui/popups/`)
 
@@ -40,6 +45,7 @@ description: Knöpfe, Leisten, Popups und Hinweise im Bilderrahmen-Swiper im Sti
 | Popup an einem Knopf | `popups::form_popup(ui, id, anker, breite, above, \|ui\| ..)` mit `popups::menu_row` |
 | Text kürzen | `kit::fit_text`, `kit::fit_text_start` |
 | Animation | `kit::anim(ui, id, an)` liefert 0..1 |
+| Formular in der Seitenleiste | `kit::card`, `kit::nested` (Zone nur wenn sinnvoll), `kit::row`, `kit::num` (Zahl mit Einheit), `kit::slider_row`, `kit::range_slider`, `kit::toggle_row`, `kit::radio_row`, `kit::seg`, `kit::dropdown`, `kit::wide_button`, `kit::more` („Mehr Einstellungen“) aus `kit/form.rs`, Maße `kit::ROW_H` usw. |
 
 Symbole: `src/ui/icons.rs` (Phosphor). Ein neues Symbol braucht den Codepunkt aus der Phosphor-Schrift.
 

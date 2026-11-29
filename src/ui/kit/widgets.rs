@@ -38,29 +38,31 @@ pub fn segmented_bare(
             .ctx()
             .animate_value_with_time(id.with("w"), target.width(), motion::NORMAL);
         let hl = Rect::from_min_size(pos2(lx, target.top()), vec2(lw, target.height()));
-        shadow(p, hl, radius::M, 8, 2, Color32::from_black_alpha(50));
-        p.rect_filled(
-            hl,
-            radius::M,
-            if is_dark() {
-                Color32::from_white_alpha(235)
-            } else {
-                Color32::WHITE
-            },
-        );
+        active_fill(p, hl);
     }
     let mut clicked = None;
     for (i, (l, rr)) in labels.iter().zip(&rects).enumerate() {
         let resp = clickable(ui, *rr, ("seg", l), true);
         let on = selected == Some(i);
         let t = anim(ui, resp.id, resp.hovered() && !on);
-        let col = if on { INK } else { mix(text_soft(), text(), t) };
+        let col = if on { text() } else { mix(muted(), text(), t) };
         p.text(rr.center(), Align2::CENTER_CENTER, l, f.clone(), col);
         if resp.clicked() {
             clicked = Some(i);
         }
     }
     clicked
+}
+
+/// Aktive Auswahl in Segmenten und Kacheln: neutrale, etwas hellere Fläche mit feinem Rand.
+pub fn active_fill(p: &Painter, r: Rect) {
+    p.rect(
+        r,
+        radius::S,
+        ctl_active(),
+        Stroke::new(1.0, line_active()),
+        StrokeKind::Inside,
+    );
 }
 
 pub fn segmented_width(ui: &Ui, labels: &[String]) -> f32 {
@@ -343,20 +345,11 @@ pub fn orient_switch(
         let on = selected == Some(i);
         let t = anim(ui, resp.id, resp.hovered() && !on);
         if on {
-            shadow(p, rr, radius::M, 8, 2, Color32::from_black_alpha(50));
-            p.rect_filled(
-                rr,
-                radius::M,
-                if is_dark() {
-                    Color32::from_white_alpha(235)
-                } else {
-                    Color32::WHITE
-                },
-            );
+            active_fill(p, rr);
         } else if t > 0.0 {
             p.rect_filled(rr, radius::M, glass_hover().gamma_multiply(t));
         }
-        let col = if on { INK } else { mix(text_soft(), text(), t) };
+        let col = if on { text() } else { mix(muted(), text(), t) };
         let size = if i == 0 {
             vec2(18.0, 12.0)
         } else {

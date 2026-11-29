@@ -30,16 +30,6 @@ impl Arrange {
         Arrange::Collage,
         Arrange::Lueckenlos,
     ];
-    pub fn hint(self) -> &'static str {
-        match self {
-            Arrange::Raster => "Gleich große Felder in Spalten und Zeilen, sehr ordentlich.",
-            Arrange::Reihen => "Reihe für Reihe, quer und hochkant gemischt.",
-            Arrange::Collage => "Dicht gepackt und bunt gemischt, danach von Hand schieben.",
-            Arrange::Lueckenlos => {
-                "Die ganze Fläche voller Fotos, die sich überlappen, mit geraden Außenkanten."
-            }
-        }
-    }
 }
 
 /// Wie überlappende Fotos übereinander liegen.
@@ -90,9 +80,9 @@ impl Facing {
     pub const ALL: [Facing; 3] = [Facing::Auto, Facing::Quer, Facing::Hoch];
     pub fn label(self) -> &'static str {
         match self {
-            Facing::Auto => "Wie das Foto",
-            Facing::Quer => "Alle quer",
-            Facing::Hoch => "Alle hochkant",
+            Facing::Auto => "Automatisch",
+            Facing::Quer => "Querformat",
+            Facing::Hoch => "Hochformat",
         }
     }
     /// fest vorgegeben (`None` = wie das Foto)

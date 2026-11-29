@@ -185,20 +185,40 @@ palette! {
     warn = hex(0xfbbf24), hex(0xb45309);
     warn_soft = hexa(0xf59e0b, 40), hexa(0xf59e0b, 46);
     shadow = Color32::from_black_alpha(90), Color32::from_black_alpha(28);
+
+    // Ruhige Flächen in drei Ebenen (Studio-Stil), z. B. die Seitenleiste der Collage.
+    // Aktiv ist dort immer neutral (hellere Fläche + Rand), nie Weiß oder Farbe.
+    /// Ebene 1: Hintergrund der Leiste
+    surface = hex(0x111115), hex(0xf5f6f8);
+    /// Ebene 2: Karte mit zusammengehörigen Einstellungen
+    card_bg = hex(0x18181e), hex(0xffffff);
+    /// Ebene 3: eingerückte, bedingte Einstellungen in einer Karte
+    card_inner = hex(0x131318), hex(0xf1f2f5);
+    /// feiner Rand von Karten und Feldern
+    line = hex(0x25252e), hex(0xe1e4e9);
+    /// Rand von aktiven Kacheln, Segmenten und Feldern unter der Maus
+    line_active = hex(0x4a4a5a), hex(0xa9afba);
+    /// Eingabefelder, Auswahllisten, Knöpfe
+    ctl = hex(0x202028), hex(0xeef0f3);
+    ctl_hover = hex(0x272730), hex(0xe6e9ed);
+    /// aktive Auswahl (Segment, Kachel), neutral
+    ctl_active = hex(0x2e2e38), hex(0xffffff);
+    /// Regler: gefüllter Teil und eingeschalteter Schalter
+    ctl_on = hex(0xb4b4c0), hex(0x4b5160);
 }
 
-/// Feste Farben, die in beiden Modi gleich sind.
+// Feste Farben, die in beiden Modi gleich sind.
+
+/// Signalfarben (Behalten, Weg, Hinweis) und Hauptknopf im Bereich Sortieren
 pub const GREEN: Color32 = hex(0x22c55e);
 pub const GREEN_DARK: Color32 = hex(0x16a34a);
 pub const RED: Color32 = hex(0xef4444);
 pub const BLUE: Color32 = hex(0x3b82f6);
 pub const BLUE_DARK: Color32 = hex(0x2563eb);
 pub const AMBER: Color32 = hex(0xf59e0b);
-/// Hauptknopf im Bereich Fotowand
-pub const VIOLET: Color32 = hex(0x8b5cf6);
-pub const VIOLET_DARK: Color32 = hex(0x7c3aed);
-/// Schrift auf weißen Flächen (gewähltes Segment, heller Knopf)
-pub const INK: Color32 = hex(0x111318);
+/// Hauptknopf im Bereich Collage: das einzige Violett der Collage
+pub const CTA_WALL: Color32 = hex(0x7c5cff);
+pub const CTA_WALL_HOVER: Color32 = hex(0x8e72ff);
 /// heller Knopf: gedrückt / Schrift
 pub const LIGHT_PRESSED: Color32 = hex(0xe8e8e8);
 pub const LIGHT_INK: Color32 = hex(0x181818);

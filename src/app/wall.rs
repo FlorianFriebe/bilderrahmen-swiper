@@ -24,9 +24,9 @@ impl SwiperApp {
         self.wall_history.clear();
         self.wall_redo.clear();
         self.wall_ui = Default::default();
-        // mit Fotos geht es gleich bei Schritt 2 weiter
+        // mit Fotos geht es gleich beim Layout weiter
         if !self.wall().photos.is_empty() {
-            self.wall_ui.step = crate::ui::wall::Step::Fotos;
+            self.wall_ui.step = crate::ui::wall::Step::Layout;
         }
         // Wände aus 3.18 mit Pins: Pins bleiben eingeschaltet
         if self.wall().pieces.iter().any(|p| p.pinned) {

@@ -40,9 +40,11 @@ pub fn text_size(ui: &Ui, text: &str, font: FontId) -> Vec2 {
 
 mod area;
 mod buttons;
+mod form;
 mod widgets;
 pub use area::*;
 pub use buttons::*;
+pub use form::*;
 pub use widgets::*;
 
 pub fn shadow(p: &Painter, r: Rect, rad: u8, blur: u8, dy: i8, color: Color32) {

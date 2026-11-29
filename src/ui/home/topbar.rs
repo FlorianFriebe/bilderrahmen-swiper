@@ -14,8 +14,9 @@ pub(super) fn top_bar(app: &mut SwiperApp, ui: &mut Ui, ws: Rect) {
         kit::Pill {
             area: kit::Area::Wand,
             step: Some(1),
-            tips: [
-                "Zurück zur Collage: Maße und Hindernisse",
+            tips: &[
+                "Zurück zur Collage: Fläche und Hindernisse",
+                "Fotos für die Collage aussuchen",
                 "Zurück zur Collage: Fotos anordnen",
                 "Zurück zur Collage: Druckdateien und Aufhängeplan",
             ],
@@ -26,7 +27,7 @@ pub(super) fn top_bar(app: &mut SwiperApp, ui: &mut Ui, ws: Rect) {
         kit::Pill {
             area: kit::Area::Rahmen,
             step: Some(0),
-            tips: [
+            tips: &[
                 "Ordner wählen: welche Fotos kommen dran?",
                 "Mit den gewählten Ordnern loslegen (Enter)",
                 "Galerie: behaltene Bilder ansehen und auf Stick oder SD-Karte bringen",

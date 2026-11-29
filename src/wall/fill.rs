@@ -28,9 +28,9 @@ impl Stack {
     pub const ALL: [Stack; 3] = [Stack::Zufaellig, Stack::GrosseUnten, Stack::Datum];
     pub fn label(self) -> &'static str {
         match self {
-            Stack::Zufaellig => "Zufällig",
-            Stack::GrosseUnten => "Große unten",
-            Stack::Datum => "Neue oben",
+            Stack::Zufaellig => "Zufall",
+            Stack::GrosseUnten => "Kleine Fotos",
+            Stack::Datum => "Neue Fotos",
         }
     }
 }
@@ -68,24 +68,6 @@ impl Default for Fill {
             trim: true,
             stack: Stack::Zufaellig,
         }
-    }
-}
-
-impl Fill {
-    /// Anteil einer Größe in Prozent (0, wenn nicht dabei).
-    pub fn share(&self, size: &str) -> f32 {
-        self.shares
-            .iter()
-            .find(|(s, _)| s == size)
-            .map(|(_, v)| *v)
-            .unwrap_or(0.0)
-    }
-    pub fn set_share(&mut self, size: &str, v: f32) {
-        match self.shares.iter_mut().find(|(s, _)| s == size) {
-            Some(e) => e.1 = v,
-            None => self.shares.push((size.into(), v)),
-        }
-        self.shares.retain(|(_, v)| *v > 0.0);
     }
 }
 

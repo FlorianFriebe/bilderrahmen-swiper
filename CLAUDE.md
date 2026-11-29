@@ -93,8 +93,12 @@ src/ui/
   nur festgepinnte (`Piece::pinned`) bleiben, abgenommene Fotos haben `WallPhoto::off`.
   Von Hand verschoben setzt `Wall::frozen` (`wall_freeze()`): dann lässt `wall_relayout()` alle
   Plätze stehen; erst `wall_rearrange()` ordnet neu (Einstellungen der Anordnung, „Neu anordnen“).
-  UI in `ui/wall/`: drei Schritte (`Step`: Wand, Fotos, Export) in mod.rs, Seitenleiste side.rs
-  mit side_wall / side_photos / side_export, Befehle als `Cmd` (cmd.rs), photo_bar (Leiste am
+  UI in `ui/wall/`: vier Schritte (`Step`: Wand=„Fläche“, Fotos, Layout, Export; `arranges()` =
+  Fotos oder Layout) in mod.rs, dort auch die lösbare Leiste oben (`cfg.wall_bar_pinned`). Seitenleiste
+  side.rs (Kopf, Karten, violetter Knopf unten, eingeklappt `rail`) mit side_wall / side_photos /
+  side_layout (+ side_formats: Formate mit Anteilen) / side_export, Fenster side_sizes (Echte Druckmaße).
+  Formular-Bausteine der Seitenleiste in `kit/form.rs` (card, nested, row, num, slider_row, dropdown, more).
+  Formate mit Anteilen und Migration alter Wände (`Wall::upgrade`, `rev`) in `wall/formats.rs`. Befehle als `Cmd` (cmd.rs), photo_bar (Leiste am
   Foto), bottom (Ergebnis, Zoom), keys (Tasten), canvas, piece, drag, resize, guides, menus
   (Menü, Popups `Popup`), strip (Band mit „+“), zoom, tools (Symbolleiste links), context (Rechtsklick, Lage in cm),
   rulers (eigene Hilfslinien `Wall::guides`, Logik in wall/hand.rs und app/wall_hand.rs). Festpinnen nur mit `Wall::pins`;
@@ -108,7 +112,7 @@ src/ui/
 ## Regeln für Änderungen
 
 Die wichtigsten Regeln prüft `src/design_check.rs` bei jedem `cargo test` und in CI: keine festen
-Farben außerhalb von `ui/style.rs`, keine Datei über 850 Zeilen, jede Datei mit `//!`-Kopfzeile.
+Farben außerhalb von `ui/style.rs`, kein ungenutzter Token in `ui/style.rs` (alte löschen), keine Datei über 850 Zeilen, jede Datei mit `//!`-Kopfzeile.
 Schlägt der Test fehl, die Ursache beheben, nie die Regel lockern, ohne den Besitzer zu fragen.
 
 

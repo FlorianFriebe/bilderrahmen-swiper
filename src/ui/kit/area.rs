@@ -1,4 +1,4 @@
-//! Bereichs-Pille oben in der Mitte: Haus, Bereich (Rahmen oder Wand), drei nummerierte Schritte
+//! Bereichs-Pille oben in der Mitte: Haus, Bereich (Rahmen oder Wand), nummerierte Schritte
 //! und ein Zähler. Sieht in beiden Bereichen gleich aus, nur die Farbe des Bereichs wechselt.
 
 use super::*;
@@ -31,10 +31,10 @@ impl Area {
             Area::Wand => icons::WALL,
         }
     }
-    pub fn steps(self) -> [&'static str; 3] {
+    pub fn steps(self) -> &'static [&'static str] {
         match self {
-            Area::Rahmen => ["Fotos", "Aussuchen", "Auf den Rahmen"],
-            Area::Wand => ["Maße", "Fotos", "Export"],
+            Area::Rahmen => &["Fotos", "Aussuchen", "Auf den Rahmen"],
+            Area::Wand => &["Fläche", "Fotos", "Layout", "Export"],
         }
     }
     /// Farbe des Bereichs (Schrift, Ränder, Fortschritt)
@@ -69,9 +69,10 @@ pub enum PillAct {
 /// Texte für die Pille: Tooltips der Schritte und des Bereichs, optional ein Zähler.
 pub struct Pill<'a> {
     pub area: Area,
-    /// aktiver Schritt (0..3); `None` = Übersicht des Bereichs
+    /// aktiver Schritt; `None` = Übersicht des Bereichs
     pub step: Option<usize>,
-    pub tips: [&'a str; 3],
+    /// Tooltip je Schritt (so viele wie `Area::steps`)
+    pub tips: &'a [&'a str],
     pub area_tip: &'a str,
     pub counter: Option<(&'a str, &'a str)>,
 }
@@ -163,7 +164,7 @@ pub fn area_pill(ui: &Ui, center: Pos2, h: f32, pill: &Pill) -> (Rect, Option<Pi
     vsep(&p, x, cy);
     x += 1.0 + sp::S;
 
-    // drei Schritte
+    // Schritte
     for (i, label) in steps.iter().enumerate() {
         let r = row(x, step_w(ui, label));
         x = r.right() + sp::XS;
@@ -174,7 +175,7 @@ pub fn area_pill(ui: &Ui, center: Pos2, h: f32, pill: &Pill) -> (Rect, Option<Pi
                 Sense::click(),
             )
             .on_hover_cursor(CursorIcon::PointingHand)
-            .on_hover_text(pill.tips[i]);
+            .on_hover_text(pill.tips.get(i).copied().unwrap_or(""));
         let on = pill.step == Some(i);
         let done = pill.step.is_some_and(|s| i < s);
         let t = anim(ui, resp.id, resp.hovered() && !on);

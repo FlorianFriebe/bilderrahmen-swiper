@@ -205,6 +205,8 @@ pub struct Config {
     pub wall: usize,
     /// Druckgrößen mit echten Maßen (anpassbar)
     pub print_sizes: Vec<crate::wall::PrintSize>,
+    /// obere Leiste der Collage angeheftet (sonst gleitet sie bei Bedarf herein)
+    pub wall_bar_pinned: bool,
 }
 
 /// Neue Einführung zeigen, wenn sich die Bedienung geändert hat.
@@ -275,6 +277,7 @@ impl Default for Config {
             walls: vec![],
             wall: 0,
             print_sizes: crate::wall::default_sizes(),
+            wall_bar_pinned: true,
         }
     }
 }
@@ -511,6 +514,9 @@ impl SwiperApp {
             .and_then(|s| eframe::get_value(s, eframe::APP_KEY))
             .unwrap_or_default();
         cfg.roots.retain(|p| p.is_dir());
+        for w in &mut cfg.walls {
+            w.upgrade();
+        }
         let mut app = Self {
             ctx: ctx.clone(),
             custom_quer: !QUER_FORMATS.contains(&cfg.ratio_quer.as_str()),
