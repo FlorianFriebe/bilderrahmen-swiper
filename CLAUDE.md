@@ -8,7 +8,8 @@ Lies diese Datei zuerst, dann gezielt nur die Module, die die Aufgabe betrifft (
 Jede `.rs`-Datei beginnt mit einem `//!`-Satz, der sagt, was drinsteht.
 
 Skills in `.claude/skills/`: **app-testen** (App unter Linux starten, bedienen, Screenshots),
-**release** (Version, Doku, Checks, Merge), **ui-baustein** (Stil und Bausteine der Oberfläche).
+**release** (Version, Doku, Checks, Merge), **ui-baustein** (Stil und Bausteine der Oberfläche),
+**grill-me** / **grilling** (Plan oder Idee durch gezielte Fragen schärfen, von mattpocock/skills, MIT).
 
 ## Befehle
 
