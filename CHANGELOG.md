@@ -3,6 +3,20 @@
 Die neueste Version steht oben. Der Abschnitt zur aktuellen Version erscheint automatisch auf der
 Download-Seite. Format: `## <Version>` und darunter kurze Punkte in einfacher Sprache.
 
+## 3.21.0
+
+- Die Collage hat jetzt vier **Schritte**: **Fläche**, **Fotos**, **Layout** und **Export**.
+- Neue **Seitenleiste**: alles in übersichtlichen Karten, Seltenes unter **Mehr Einstellungen**,
+  der violette Knopf unten führt zum nächsten Schritt. Eingeklappt bleibt eine schmale Leiste mit
+  den Schritten.
+- **Formate mischen**: Bei Locker und Lückenlos bekommt jedes Format seinen Anteil, zusammen
+  immer 100 %.
+- Die **Leiste oben** lässt sich mit der Nadel lösen: Sie verschwindet nach oben und kommt
+  wieder, wenn du mit der Maus an den oberen Rand fährst.
+- **Echte Druckmaße** in einem eigenen Fenster, mit Vorlagen (Fotolabor oder genaue Nennmaße).
+- Die Symbolleiste links ist kürzer: „Neu anordnen“ steht oben unter den Schritten.
+- Behoben: „Alle quer“ galt nicht für alle leeren Plätze, wenn Formate gemischt waren.
+
 ## 3.19.0
 
 - Die Fotowand führt dich in drei **Schritten**: **Wand**, **Fotos** und **Export**. Die
