@@ -56,6 +56,9 @@ fn options(renderer: eframe::Renderer) -> eframe::NativeOptions {
     eframe::NativeOptions {
         viewport: vp,
         renderer,
+        // nur zum Testen: eigene Einstellungsdatei, damit Testläufe die echten nicht anfassen
+        // (Windows liest den Ordner nicht aus Umgebungsvariablen)
+        persistence_path: std::env::var_os("BRS_CONFIG").map(PathBuf::from),
         ..Default::default()
     }
 }

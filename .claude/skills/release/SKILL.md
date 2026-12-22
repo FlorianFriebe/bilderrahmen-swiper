@@ -19,8 +19,9 @@ in dieser Sitzung ausdrücklich erlaubt hat** („mergen“, „bauen“).
    Dieser Abschnitt erscheint automatisch auf der Download-Seite (Vorlage `.github/release-notes.md`).
    CI legt neben `latest` auch `v<Version>` als eigenes Release an.
 3. **Doku mitziehen**: `ANLEITUNG.md` (Nutzer, wird mit der .exe veröffentlicht) und `README.md`
-   (Funktionsliste, Quellcode-Übersicht). Bei neuen Modulen auch die Landkarte in `CLAUDE.md`.
-4. **Checks wie in CI**:
+   (Funktionsliste, Quellcode-Übersicht). Bei neuen Modulen auch die Landkarte in `CLAUDE.md`,
+   bei der Fotowand `.claude/rules/fotowand.md`.
+4. **Checks wie in CI** (unter Windows alle auf einmal: `tools/check.ps1`):
    ```
    cargo fmt --check
    cargo clippy --release --all-targets -- -D warnings

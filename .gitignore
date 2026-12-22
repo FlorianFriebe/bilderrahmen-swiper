@@ -1,4 +1,6 @@
 /target
+__pycache__/
+/.claude/settings.local.json
 *.part
 
 # Dateien, die Testläufe im Repo-Ordner anlegen können

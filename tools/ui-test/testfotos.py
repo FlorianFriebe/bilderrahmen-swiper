@@ -15,8 +15,10 @@ def photo(path, w, h, label, dt, hue):
     for i in range(12):
         x, y, r = random.randint(0,w), random.randint(0,h), random.randint(w//30, w//8)
         d.ellipse([x-r,y-r,x+r,y+r], fill=tuple(random.randint(0,255) for _ in range(3)))
-    try: f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", h//8)
-    except: f = None
+    f = None
+    for name in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "arialbd.ttf"):
+        try: f = ImageFont.truetype(name, h//8); break
+        except OSError: pass
     d.text((w//20, h//20), label, fill="white", font=f)
     ex = Image.Exif()
     ex[0x0132] = dt

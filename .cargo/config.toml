@@ -1,0 +1,4 @@
+# Tests und `cargo run` legen Protokoll, Sicherung und Vorschaubilder unter target/testdaten ab,
+# nicht im echten Datenordner einer installierten App (%LOCALAPPDATA%\Bilderrahmen-Swiper).
+[env]
+LOCALAPPDATA = { value = "target/testdaten", relative = true, force = true }

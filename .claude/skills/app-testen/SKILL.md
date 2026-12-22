@@ -1,11 +1,33 @@
 ---
 name: app-testen
-description: Bilderrahmen-Swiper unter Linux ohne Windows starten, per Maus/Tastatur bedienen und Screenshots machen. Nutzen, um eine Änderung in der laufenden App zu prüfen oder Bilder für den Nutzer zu machen.
+description: Bilderrahmen-Swiper unter Windows oder Linux abgeschottet starten, per Maus/Tastatur bedienen und Screenshots machen. Nutzen, um eine Änderung in der laufenden App zu prüfen oder Bilder für den Nutzer zu machen.
 ---
 
-# App testen (Linux, virtueller Bildschirm)
+# App testen
 
-## Einmalig vorbereiten
+## Windows
+
+```
+cargo build --release
+python tools/ui-test/testfotos.py $env:TEMP/brs-test/fotos      # einmalig, braucht Pillow
+python tools/ui-test/win.py start 1280x800 $env:TEMP/brs-test/fotos/Urlaub/Italien
+python tools/ui-test/win.py run $env:TEMP/brs-test/shots s:01_start c:640:478 w:1 s:02_nach_klick
+python tools/ui-test/win.py stop
+```
+
+- `win.py` hält Einstellungen, Fortschritt und Ausgaben getrennt von der installierten App
+  (`%TEMP%/brs-test/home`). Frischer erster Start: `BRS_TEST_DIR` auf einen neuen Ordner setzen.
+- Es steuert nur die selbst gestartete App und braucht weder Maus noch Tastatur des Nutzers. Tooltips
+  sind so nicht verlässlich (echter Mauszeiger). Befehle stehen oben in `tools/ui-test/win.py`.
+- Bei der Frage „Programm griffbereit ablegen?“ immer ablehnen: Ja legt echte Verknüpfungen an.
+
+Vorgehen, Abläufe und Fenstergrößen weiter unten gelten auch hier.
+
+## Linux (virtueller Bildschirm)
+
+`start.sh` und `drive.py` brauchen Linux mit Xvfb.
+
+### Einmalig vorbereiten
 
 ```
 apt-get install -y libxkbcommon-x11-0 libgl1 libegl1 xvfb imagemagick
@@ -14,7 +36,7 @@ python3 tools/ui-test/testfotos.py /tmp/brs-test/fotos
 cargo build --release
 ```
 
-## Starten
+### Starten
 
 ```
 H=/tmp/brs-test/home tools/ui-test/start.sh 1280x800 /tmp/brs-test/fotos/Urlaub/Italien /tmp/brs-test/fotos/Familie
@@ -27,7 +49,7 @@ H=/tmp/brs-test/home tools/ui-test/start.sh 1280x800 /tmp/brs-test/fotos/Urlaub/
 - Niedrige Fenster (< 760 px) nutzen das kompakte Layout; zum Prüfen beide Größen testen,
   z. B. `1280x800` und `1920x1080`.
 
-## Bedienen und ansehen
+### Bedienen
 
 ```
 python3 tools/ui-test/drive.py /tmp/brs-test/shots s:01_start c:640:478 w:1 s:02_nach_klick
@@ -36,7 +58,8 @@ python3 tools/ui-test/drive.py /tmp/brs-test/shots s:01_start c:640:478 w:1 s:02
 Befehle stehen oben in `tools/ui-test/drive.py` (Klick `c:x:y`, Taste `k:Right`, Strg+Z
 `k:z:Control_L`, Warten `w:1`, Screenshot `s:name`, Fenster schließen `close`).
 
-Vorgehen:
+## Vorgehen
+
 1. Erst einen Screenshot machen und ihn mit dem Read-Werkzeug ansehen, dann Koordinaten daraus ablesen.
 2. Nach jeder Aktion kurz warten (`w:1`), Animationen dauern ~0,2 s, Speichern im Hintergrund länger.
 3. Dateien prüfen statt nur Bilder: `ls $H/Pictures/Bilderrahmen/Quer`.
@@ -52,5 +75,5 @@ Vorgehen:
 
 ## Screenshots für den Nutzer
 
-Mit `deviceScaleFactor` gibt es hier nichts; die Bilder haben die Größe des virtuellen Bildschirms.
+Die Bilder haben die Größe des virtuellen Bildschirms.
 Für den Nutzer z. B. `1920x1080` nehmen und in den Projektordner kopieren.

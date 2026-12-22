@@ -4,10 +4,14 @@ Windows-Desktop-App (Rust, egui/eframe 0.37): Fotos per Wischen sortieren, behal
 zuschneiden und für einen digitalen Bilderrahmen speichern. **Originale werden nie verändert.**
 Oberfläche und Texte sind **deutsch, in Du-Form**. Nutzerdoku: `ANLEITUNG.md`, Überblick: `README.md`.
 
-Lies diese Datei zuerst, dann gezielt nur die Module, die die Aufgabe betrifft (Landkarte unten).
-Jede `.rs`-Datei beginnt mit einem `//!`-Satz, der sagt, was drinsteht.
+Die Landkarte unten zeigt, welches Modul wofür da ist. Jede `.rs`-Datei beginnt außerdem mit einem
+`//!`-Satz, der sagt, was drinsteht.
 
-Skills in `.claude/skills/`: **app-testen** (App unter Linux starten, bedienen, Screenshots),
+Für die Fotowand (`src/wall/`, `src/app/wall*.rs`, `src/ui/wall/`, `src/ui/walls.rs`) gelten zusätzlich
+die Regeln in `.claude/rules/fotowand.md`. Claude Code lädt sie bei diesen Dateien von selbst, andere
+Assistenten lesen sie vorher.
+
+Skills in `.claude/skills/`: **app-testen** (App unter Windows oder Linux starten, bedienen, Screenshots),
 **release** (Version, Doku, Checks, Merge), **ui-baustein** (Stil und Bausteine der Oberfläche),
 **grill-me** / **grilling** (Plan oder Idee durch gezielte Fragen schärfen, von mattpocock/skills, MIT).
 
@@ -19,6 +23,12 @@ cargo fmt                                          # CI prüft cargo fmt --check
 cargo clippy --release --all-targets -- -D warnings   # CI bricht bei jeder Warnung ab
 cargo test --release
 ```
+
+Unter Windows laufen alle vier auf einmal mit `powershell -ExecutionPolicy Bypass -File tools/check.ps1`.
+Beim Schreiben reicht `cargo check`, der Release-Build dauert deutlich länger.
+
+Fehlt `cargo` auf dem Rechner, laufen die Checks erst in der CI eines PRs. Sag dann im Ergebnis, dass
+lokal nichts gebaut oder getestet wurde. Code hinter `#[cfg(windows)]` prüft nur ein Build unter Windows.
 
 CI (`.github/workflows/windows.yml`, Windows) führt fmt, clippy, test und build aus. Ein Push auf
 `main` baut die `.exe` und ersetzt das Release `latest`. Die Version steht in `Cargo.toml`.
@@ -43,12 +53,14 @@ src/app/             Zustand SwiperApp + Logik, ein impl-Block pro Thema
   wall.rs            Fotowand: Wände anlegen/wechseln, Fotos einlesen, sofort neu anordnen, Rückgängig
   wall_edit.rs       Fotowand von Hand: verschieben, tauschen, abnehmen, Größe, Ebene je Foto
   wall_fine.rs       Fotowand feinjustieren: Mehrfachauswahl, Ausrichten, Hauptbild, Bildausschnitt
+  wall_hand.rs       Collage schneller von Hand: mehrere Fotos ablegen, Größe und Rand kopieren, Hilfslinien
   wall_sort.rs       Für die Wand sortieren: Profil je Wand (Ziel, Zuschnitt), Wand nachladen
   wall_export.rs     Fotowand drucken: Druckdateien, Aufhängeplan, Einkaufsliste im Hintergrund
   tests.rs           Ablauf-Tests ohne UI (Behalten, Rückgängig, Ganz von vorn, Nachbearbeiten)
 src/wall/            Fotowand ohne UI: Druckgrößen (echte Maße), layout.rs (Raster, Reihen, Muster, Hauptbild),
                      collage.rs (mit Größen-Mix), fill.rs (Lückenlos), order.rs (Reihenfolge), align.rs (Ausrichten,
-                     Hilfslinien, dpi), issues.rs (Warnungen), print.rs (Export-Einstellungen,
+                     Hilfslinien, dpi), hand.rs (freie Plätze, eigene Hilfslinien), formats.rs (Formate mit Anteilen),
+                     issues.rs (Warnungen), print.rs (Export-Einstellungen,
                      Maske, Nummern, Dateinamen, Einkaufsliste), Hindernisse, Verdeckung, Einrasten
 src/history.rs       Rückgängig: Step-Stapel, Papierkorb `.papierkorb` (14 Tage), Ganz von vorn
 src/folders.rs       Ordnerbaum, natürliche Sortierung, StatusFile (.bilderrahmen_status.json)
@@ -63,6 +75,7 @@ src/install.rs       Startmenü/Desktop-Verknüpfung, Absturz-Merker für den n�
 src/report.rs        Fehlerbericht („Problem melden“): Datei + Zwischenablage
 src/update.rs        Ein-Klick-Update, prüft SHA-256 aus dem GitHub-Asset (`digest`)
 src/daterange.rs  dupes.rs  textstyle.rs  wic.rs  util.rs
+src/design_check.rs  Design- und Struktur-Regeln als Test
 src/ui/
   frame.rs           ein Frame: Ansicht wählen, globale Tasten, Toast, Popups
   style.rs           Design-Tokens: sp:: (8er-Raster), radius::, size::, ts::, Farben hell/dunkel
@@ -70,7 +83,7 @@ src/ui/
   icons.rs           Phosphor-Symbole
   start.rs           Startseite: zwei Türen (Rahmen, Wand), je mit Weitermachen
   walls.rs           Bereich Wand: alle Wände als Kacheln, Miniatur einer Wand
-  kit/area.rs        Bereichs-Pille (Haus · Rahmen/Wand · 3 Schritte · Zähler), überall gleich
+  kit/area.rs        Bereichs-Pille (Haus · Rahmen/Wand · Schritte · Zähler), überall gleich
   home/  swipe/  wall/  gallery.rs  burst.rs  viewer.rs  textstyles.rs   Ansichten
   popups/            kleine Popups an Leisten (form_popup, menu_row)
   dialogs/           Einführung, Tasten, seitliche Felder, Kürzel-Übersicht
@@ -87,27 +100,8 @@ src/ui/
   gleich. Dateinamen: `YYYY-MM-DD_HHMMSS_<Original>.jpg` in `Quer/` und `Hochkant/`.
 - **`current()`** liefert nur offene Fotos, außer beim Nachbearbeiten oder wenn `look_at` gesetzt ist
   (Klick im Bilderband auf ein schon entschiedenes Foto).
-- **Fotowand**: `cfg.walls` (Wände mit Plätzen, Hindernissen, Fotoliste), Maße in cm. Rechnen nur in
-  `src/wall/`, Bedienzustand in `ui::wall::WallUi`. Dateien legt sie nur beim Export an (eigener Ordner,
-  alte Dateien über `history::trash_file`); ihr Rückgängig ist ein eigener Stapel (`wall_checkpoint()` vor jeder Änderung, `wall_undo()`), nicht `history`.
-  Plätze entstehen immer neu aus `wall::arrange()` (nach jeder Änderung `wall_relayout()`);
-  nur festgepinnte (`Piece::pinned`) bleiben, abgenommene Fotos haben `WallPhoto::off`.
-  Von Hand verschoben setzt `Wall::frozen` (`wall_freeze()`): dann lässt `wall_relayout()` alle
-  Plätze stehen; erst `wall_rearrange()` ordnet neu (Einstellungen der Anordnung, „Neu anordnen“).
-  UI in `ui/wall/`: vier Schritte (`Step`: Wand=„Fläche“, Fotos, Layout, Export; `arranges()` =
-  Fotos oder Layout) in mod.rs, dort auch die lösbare Leiste oben (`cfg.wall_bar_pinned`). Seitenleiste
-  side.rs (Kopf, Karten, violetter Knopf unten, eingeklappt `rail`) mit side_wall / side_photos /
-  side_layout (+ side_formats: Formate mit Anteilen) / side_export, Fenster side_sizes (Echte Druckmaße).
-  Formular-Bausteine der Seitenleiste in `kit/form.rs` (card, nested, row, num, slider_row, dropdown, more).
-  Formate mit Anteilen und Migration alter Wände (`Wall::upgrade`, `rev`) in `wall/formats.rs`. Befehle als `Cmd` (cmd.rs), photo_bar (Leiste am
-  Foto), bottom (Ergebnis, Zoom), keys (Tasten), canvas, piece, drag, resize, guides, menus
-  (Menü, Popups `Popup`), strip (Band mit „+“), zoom, tools (Symbolleiste links), context (Rechtsklick, Lage in cm),
-  rulers (eigene Hilfslinien `Wall::guides`, Logik in wall/hand.rs und app/wall_hand.rs). Festpinnen nur mit `Wall::pins`;
-  Wiederholen über `wall_redo()`.
-  Werte je Foto (Ausschnitt `focus`, eigener Rand `border`, Pixel `px`) liegen in `WallPhoto`,
-  nicht in `Piece`, weil Plätze bei jedem Neuordnen neu entstehen. Mehrfachauswahl: `WallUi::multi`.
-  Zum Sortieren bekommt eine Wand ein normales Profil: `Wall::target` = dessen Zielordner,
-  `sync_wall_profiles()` hält Ziel und Zuschnitt gleich, `sorting_wall()` sagt, ob es aktiv ist.
+- **Fotowand** (in der App „Collage“): Wände in `cfg.walls`, Maße in cm, mit eigenem Rückgängig
+  (`wall_undo()`, nicht `history`). Einzelheiten in `.claude/rules/fotowand.md`.
 - **Stick**: `system::copy_plan` gleicht ab; entfernt werden nur Dateien mit `is_our_name`.
 
 ## Regeln für Änderungen
@@ -116,21 +110,23 @@ Die wichtigsten Regeln prüft `src/design_check.rs` bei jedem `cargo test` und i
 Farben außerhalb von `ui/style.rs`, kein ungenutzter Token in `ui/style.rs` (alte löschen), keine Datei über 850 Zeilen, jede Datei mit `//!`-Kopfzeile.
 Schlägt der Test fehl, die Ursache beheben, nie die Regel lockern, ohne den Besitzer zu fragen.
 
-
 - Dateien klein halten: Ziel unter ~600 Zeilen. Neues Thema = neues Modul mit `//!`-Kopfzeile.
   In `app/` gilt: neues Untermodul mit `use super::*;` und eigenem `impl SwiperApp`-Block.
 - UI: nur Tokens aus `style.rs` und Bausteine aus `kit/`. Gewünschter Stil: kompakt, Symbole ohne
   Beschriftung mit Tooltip, gleich große bündige Knöpfe, Einstellungen als Popup an der Leiste
   (`popups::form_popup` + `menu_row`), keine großen Dialoge.
-- Texte: kurz, deutsch, Du-Form, keine Fachbegriffe. Doku (`ANLEITUNG.md`, `README.md`) mitpflegen.
+- Texte in der App und in `ANLEITUNG.md`: kurz, deutsch, Du-Form, keine Fachbegriffe. Ändert sich, was der
+  Nutzer sieht, `ANLEITUNG.md` und `README.md` mitpflegen.
 - Neue Logik bekommt Tests (`#[cfg(test)]` im selben Modul oder `imaging/tests.rs`).
   Windows-spezifische Tests mit `#[cfg(windows)]`.
 - Keine `unwrap()` auf Dateioperationen im App-Code; Fehler als Toast auf Deutsch zeigen.
 - Abläufe, die Dateien anlegen oder entfernen, bekommen einen Test in `src/app/tests.rs`
   (Muster: `setup()` baut eine App mit Testfotos, `wait_saved()` wartet aufs Speichern).
 
-## App unter Linux testen (ohne Windows)
+## App in Betrieb testen
 
-Werkzeuge in `tools/ui-test/` (Start im virtuellen Bildschirm, Bedienen, Testfotos), Anleitung im
-Skill `app-testen`. App-Läufe aus dem Repo-Ordner können Dateien wie `protokoll.txt` oder
+Werkzeuge in `tools/ui-test/` (Starten, Bedienen, Testfotos), Anleitung im Skill `app-testen`. Auf dem
+Rechner des Besitzers ist die App mit echten Fotos und Einstellungen installiert und läuft oft nebenher.
+Zum Testen deshalb immer `win.py start` nehmen (eigener Stand), nicht `cargo run` oder die `.exe` direkt, und
+Prozesse nie über den Namen beenden. App-Läufe aus dem Repo-Ordner können Dateien wie `protokoll.txt` oder
 `vorschau/` anlegen: stehen in `.gitignore`, nicht einchecken.
